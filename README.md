@@ -110,5 +110,5 @@ Full details and exact outputs for all 10 tests are recorded in [`test-log.md`](
 ### Deploy to Streamlit Community Cloud
 
 1. Push this repository to GitHub (confirm `.streamlit/secrets.toml` and `.env` are not tracked).
-2. Create a new app on Streamlit Community Cloud pointing to `app.py`.
+2. Create a new app on Streamlit Community Cloud with the main file path set to `1-prompt-template/Survey-Response-Theme-Analyzer/app.py` (`requirements.txt` and `data/survey_responses.csv` live alongside it and resolve relative to `app.py`).
 3. In **App Settings → Secrets**, add `GROQ_API_KEY = "your_actual_groq_key"`.

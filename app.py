@@ -25,7 +25,8 @@ REQUIRED_COLUMNS = [
     "satisfaction",
 ]
 
-SAMPLE_CSV_PATH = os.path.join("data", "survey_responses.csv")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+SAMPLE_CSV_PATH = os.path.join(BASE_DIR, "data", "survey_responses.csv")
 
 
 # -----------------------------
@@ -42,9 +43,10 @@ def get_groq_api_key() -> str | None:
 
     try:
         from dotenv import load_dotenv
+        load_dotenv(os.path.join(BASE_DIR, ".env"))
         load_dotenv()
     except ImportError:
-        env_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
+        env_path = os.path.join(BASE_DIR, ".env")
         if os.path.exists(env_path):
             with open(env_path, encoding="utf-8") as f:
                 for raw_line in f:
@@ -612,7 +614,7 @@ elif use_sample:
     if os.path.exists(SAMPLE_CSV_PATH):
         try:
             raw_df = pd.read_csv(SAMPLE_CSV_PATH)
-            data_source_name = SAMPLE_CSV_PATH
+            data_source_name = "data/survey_responses.csv"
         except Exception as e:
             st.error(f"Could not read the sample CSV file. Details: {e}")
             st.stop()

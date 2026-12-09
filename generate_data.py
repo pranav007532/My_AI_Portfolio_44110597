@@ -5,8 +5,9 @@ import pandas as pd
 # Fix the random seed so we get the same clean dataset every time we run this
 random.seed(42)
 
-# Make sure the "data" folder exists
-os.makedirs("data", exist_ok=True)
+# Make sure the "data" folder exists relative to this script
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+os.makedirs(os.path.join(BASE_DIR, "data"), exist_ok=True)
 
 # Survey questions used across responses
 QUESTIONS = [
@@ -140,7 +141,7 @@ for idx, row in enumerate(rows, start=1):
 
 # Save to data/survey_responses.csv
 df = pd.DataFrame(final_records)
-output_path = os.path.join("data", "survey_responses.csv")
+output_path = os.path.join(BASE_DIR, "data", "survey_responses.csv")
 df.to_csv(output_path, index=False, encoding="utf-8")
 
 print("Success! Created:", output_path)
