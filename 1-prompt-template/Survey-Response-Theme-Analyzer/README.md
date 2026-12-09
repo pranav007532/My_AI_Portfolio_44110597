@@ -88,7 +88,7 @@ Full details and exact outputs for all 10 tests are recorded in [`test-log.md`](
 
 ## 7. Live App Link & Local Setup
 
-- **Live Streamlit Community Cloud App:** `[Add your Streamlit Community Cloud URL here after deployment]`
+- **Live Streamlit Community Cloud App:** https://myaiportfolio44110597-kkkak2z5paodr2apkwdzfo.streamlit.app/
 
 ### Run Locally
 
