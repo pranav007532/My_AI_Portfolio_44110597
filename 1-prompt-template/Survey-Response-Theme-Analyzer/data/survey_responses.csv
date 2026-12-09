@@ -1,0 +1,151 @@
+response_id,respondent_group,question,answer,satisfaction
+RESP001,Student,"What is working well, and what needs attention on campus?","Hostel rooms are comfortable, but hot water supply fails on rainy mornings.",3
+RESP002,Staff,"What is working well, and what needs attention on campus?",Classroom projectors and audio systems work smoothly in most rooms now. Many of us noticed this during the semester.,4
+RESP003,Parent,"What is working well, and what needs attention on campus?","Professors explain core concepts clearly, but we need more hands-on lab sessions.",3
+RESP004,Parent,What should the college improve most this semester?,Regular SMS and email updates on attendance keep parents well informed. Hope the management looks into this soon.,5
+RESP005,Staff,"What is working well, and what needs attention on campus?",Library air conditioning is often too weak on hot afternoons. Many of us noticed this during the semester.,2
+RESP006,Staff,"What is working well, and what needs attention on campus?",Drinking water coolers near the main block need regular cleaning and maintenance. Many of us noticed this during the semester.,2
+RESP007,Staff,What should the college improve most this semester?,"The canteen food is hygienic and affordable, though the lunch queue gets too long. Many of us noticed this during the semester.",3
+RESP008,Staff,"What is working well, and what needs attention on campus?",The online fee payment receipt system is smooth and saves a lot of time.,5
+RESP009,Student,What should the college improve most this semester?,Please add healthier breakfast options and fresh fruits in the campus cafeteria. Many of us noticed this during the semester.,3
+RESP010,Student,"Share your feedback about campus facilities, classes, or services.","Hostel rooms are comfortable, but hot water supply fails on rainy mornings. This would make daily campus life much smoother.",3
+RESP011,Parent,"What is working well, and what needs attention on campus?",The updated curriculum and practical mini-projects are helping students prepare for placements. Many of us noticed this during the semester.,4
+RESP012,Student,"What is working well, and what needs attention on campus?",Snacks are reasonably priced and the dining area is kept neat. Please keep up the good effort.,4
+RESP013,Staff,What should the college improve most this semester?,We need better medical first-aid availability near the sports complex. Many of us noticed this during the semester.,3
+RESP014,Parent,"Share your feedback about campus facilities, classes, or services.","Professors explain core concepts clearly, but we need more hands-on lab sessions.",4
+RESP015,Parent,What should the college improve most this semester?,The online fee payment receipt system is smooth and saves a lot of time. Please keep up the good effort.,5
+RESP016,Parent,"What is working well, and what needs attention on campus?",Transport staff are polite and follow safety rules strictly.,5
+RESP017,Staff,"Share your feedback about campus facilities, classes, or services.",More copies of standard engineering reference books should be available to borrow. Hope the management looks into this soon.,3
+RESP018,Parent,"What is working well, and what needs attention on campus?",Drinking water coolers near the main block need regular cleaning and maintenance.,2
+RESP019,Student,What should the college improve most this semester?,"Online journal access from the library has been very helpful for final-year projects. Overall, this matters a lot to us.",4
+RESP020,Parent,What should the college improve most this semester?,"Transport staff are polite and follow safety rules strictly. Overall, this matters a lot to us.",5
+RESP021,Student,"Share your feedback about campus facilities, classes, or services.",Internal assignment deadlines often clash with each other in the same week.,3
+RESP022,Parent,What should the college improve most this semester?,Food taste in the mess has improved a lot compared to last semester. This would make daily campus life much smoother.,5
+RESP023,Student,"What is working well, and what needs attention on campus?",The sports ground and basketball court are well maintained for evening practice.,4
+RESP024,Student,"Share your feedback about campus facilities, classes, or services.",Exam schedules should be shared at least three weeks in advance so families can plan. This would make daily campus life much smoother.,2
+RESP025,Student,"What is working well, and what needs attention on campus?",Morning bus route 4 is overcrowded and needs an extra shuttle during peak hours. Hope the management looks into this soon.,2
+RESP026,Student,"Share your feedback about campus facilities, classes, or services.",We need more modern lab equipment and updated software tools for practical courses. Many of us noticed this during the semester.,2
+RESP027,Staff,"Share your feedback about campus facilities, classes, or services.",Drinking water coolers near the main block need regular cleaning and maintenance. Many of us noticed this during the semester.,1
+RESP028,Staff,What should the college improve most this semester?,The central library is peaceful and well-organized for exam preparation. This would make daily campus life much smoother.,5
+RESP029,Student,"Share your feedback about campus facilities, classes, or services.","Hostel rooms are comfortable, but hot water supply fails on rainy mornings.",2
+RESP030,Student,"Share your feedback about campus facilities, classes, or services.",The sports ground and basketball court are well maintained for evening practice. Hope the management looks into this soon.,5
+RESP031,Staff,What should the college improve most this semester?,Snacks are reasonably priced and the dining area is kept neat. Many of us noticed this during the semester.,4
+RESP032,Student,"Share your feedback about campus facilities, classes, or services.",More copies of standard engineering reference books should be available to borrow. Many of us noticed this during the semester.,2
+RESP033,Parent,"What is working well, and what needs attention on campus?","College buses are usually on time, which gives parents peace of mind. Overall, this matters a lot to us.",4
+RESP034,Student,"What is working well, and what needs attention on campus?",The sports ground and basketball court are well maintained for evening practice.,4
+RESP035,Student,"What is working well, and what needs attention on campus?",Internal assignment deadlines often clash with each other in the same week. Hope the management looks into this soon.,3
+RESP036,Student,"What is working well, and what needs attention on campus?",The sports ground and basketball court are well maintained for evening practice.,5
+RESP037,Student,"What is working well, and what needs attention on campus?",Guest lectures from industry experts were very useful this semester. Please keep up the good effort.,4
+RESP038,Student,"What is working well, and what needs attention on campus?",Please extend library hours until 9 PM during end-semester exams. This would make daily campus life much smoother.,3
+RESP039,Student,"What is working well, and what needs attention on campus?",Faculty members are approachable and always willing to clear doubts after class. Hope the management looks into this soon.,4
+RESP040,Student,"What is working well, and what needs attention on campus?",Online journal access from the library has been very helpful for final-year projects. Hope the management looks into this soon.,4
+RESP041,Staff,What should the college improve most this semester?,Drinking water coolers near the main block need regular cleaning and maintenance. This would make daily campus life much smoother.,1
+RESP042,Staff,"What is working well, and what needs attention on campus?",The central library is peaceful and well-organized for exam preparation.,4
+RESP043,Parent,"Share your feedback about campus facilities, classes, or services.","College buses are punctual, and the online fee payment portal is also very easy to use.",5
+RESP044,Student,"What is working well, and what needs attention on campus?","Wi-Fi login keeps asking for a password every hour, which interrupts research work.",2
+RESP045,Parent,"Share your feedback about campus facilities, classes, or services.",The student portal crashes whenever exam results or timetables are published. This would make daily campus life much smoother.,1
+RESP046,Staff,"What is working well, and what needs attention on campus?","The canteen food is hygienic and affordable, though the lunch queue gets too long. Many of us noticed this during the semester.",3
+RESP047,Student,"What is working well, and what needs attention on campus?",The canteen lunch queue is too long and the campus Wi-Fi keeps disconnecting in the labs.,2
+RESP048,Student,What should the college improve most this semester?,Getting bonafide certificates from the admin office takes too many visits. Please keep up the good effort.,1
+RESP049,Student,"Share your feedback about campus facilities, classes, or services.","Hostel rooms are comfortable, but hot water supply fails on rainy mornings. This would make daily campus life much smoother.",2
+RESP050,Parent,What should the college improve most this semester?,Hostel maintenance requests for fans and lights take too many days to fix.,2
+RESP051,Staff,"What is working well, and what needs attention on campus?",Library air conditioning is often too weak on hot afternoons. Many of us noticed this during the semester.,2
+RESP052,Student,"Share your feedback about campus facilities, classes, or services.",Classroom projectors and audio systems work smoothly in most rooms now. Hope the management looks into this soon.,4
+RESP053,Student,What should the college improve most this semester?,Some lectures move too fast and notes are uploaded very late before exams.,2
+RESP054,Student,"What is working well, and what needs attention on campus?","Internal assignment deadlines often clash with each other in the same week. Overall, this matters a lot to us.",3
+RESP055,Student,"What is working well, and what needs attention on campus?",Good.,4
+RESP056,Parent,What should the college improve most this semester?,Regular SMS and email updates on attendance keep parents well informed.,5
+RESP057,Parent,What should the college improve most this semester?,"College buses are usually on time, which gives parents peace of mind.",4
+RESP058,Student,"What is working well, and what needs attention on campus?",The student portal crashes whenever exam results or timetables are published. Please keep up the good effort.,2
+RESP059,Parent,What should the college improve most this semester?,Regular SMS and email updates on attendance keep parents well informed. Hope the management looks into this soon.,4
+RESP060,Staff,What should the college improve most this semester?,Drinking water coolers near the main block need regular cleaning and maintenance. This would make daily campus life much smoother.,2
+RESP061,Student,What should the college improve most this semester?,Internal assignment deadlines often clash with each other in the same week.,3
+RESP062,Parent,What should the college improve most this semester?,Hostel maintenance requests for fans and lights take too many days to fix. Hope the management looks into this soon.,1
+RESP063,Student,"What is working well, and what needs attention on campus?",Getting bonafide certificates from the admin office takes too many visits. Please keep up the good effort.,2
+RESP064,Staff,What should the college improve most this semester?,"The canteen food is hygienic and affordable, though the lunch queue gets too long. Overall, this matters a lot to us.",3
+RESP065,Parent,What should the college improve most this semester?,Please share exam dates earlier; you can reach me at demo.parent@example.com for feedback.,2
+RESP066,Staff,What should the college improve most this semester?,"Library hours should be extended during exams, and lab computers need faster internet.",3
+RESP067,Staff,What should the college improve most this semester?,Guest lectures from industry experts were very useful this semester.,5
+RESP068,Parent,"What is working well, and what needs attention on campus?",Regular SMS and email updates on attendance keep parents well informed.,5
+RESP069,Parent,What should the college improve most this semester?,Fine.,3
+RESP070,Parent,What should the college improve most this semester?,Regular SMS and email updates on attendance keep parents well informed. Hope the management looks into this soon.,5
+RESP071,Student,What should the college improve most this semester?,The sports ground and basketball court are well maintained for evening practice. This would make daily campus life much smoother.,5
+RESP072,Parent,"What is working well, and what needs attention on campus?",Food taste in the mess has improved a lot compared to last semester. Please keep up the good effort.,4
+RESP073,Student,What should the college improve most this semester?,We need more modern lab equipment and updated software tools for practical courses.,2
+RESP074,Student,What should the college improve most this semester?,"Professors explain core concepts clearly, but we need more hands-on lab sessions.",4
+RESP075,Student,"What is working well, and what needs attention on campus?",Campus Wi-Fi disconnects frequently in the lab block during online quizzes.,2
+RESP076,Student,"Share your feedback about campus facilities, classes, or services.",Drinking water coolers near the main block need regular cleaning and maintenance. Many of us noticed this during the semester.,1
+RESP077,Student,"What is working well, and what needs attention on campus?",Food taste in the mess has improved a lot compared to last semester. This would make daily campus life much smoother.,4
+RESP078,Parent,What should the college improve most this semester?,"College buses are usually on time, which gives parents peace of mind. Overall, this matters a lot to us.",4
+RESP079,Staff,"Share your feedback about campus facilities, classes, or services.","The online fee payment receipt system is smooth and saves a lot of time. Overall, this matters a lot to us.",5
+RESP080,Parent,"What is working well, and what needs attention on campus?",Regular SMS and email updates on attendance keep parents well informed. Many of us noticed this during the semester.,4
+RESP081,Student,"What is working well, and what needs attention on campus?",More copies of standard engineering reference books should be available to borrow.,3
+RESP082,Staff,"Share your feedback about campus facilities, classes, or services.",Drinking water coolers near the main block need regular cleaning and maintenance.,2
+RESP083,Student,What should the college improve most this semester?,Library air conditioning is often too weak on hot afternoons.,3
+RESP084,Student,What should the college improve most this semester?,Some lectures move too fast and notes are uploaded very late before exams. Please keep up the good effort.,2
+RESP085,Parent,"Share your feedback about campus facilities, classes, or services.",Drinking water coolers near the main block need regular cleaning and maintenance. Many of us noticed this during the semester.,1
+RESP086,Student,"What is working well, and what needs attention on campus?",The sports ground and basketball court are well maintained for evening practice. Hope the management looks into this soon.,4
+RESP087,Student,"What is working well, and what needs attention on campus?",Food taste in the mess has improved a lot compared to last semester.,5
+RESP088,Student,"Share your feedback about campus facilities, classes, or services.",Canteen seating is insufficient during peak lunch hours between 12 and 1 PM. Many of us noticed this during the semester.,2
+RESP089,Student,"Share your feedback about campus facilities, classes, or services.",Faculty members are approachable and always willing to clear doubts after class. This would make daily campus life much smoother.,4
+RESP090,Staff,"Share your feedback about campus facilities, classes, or services.",Parking near the east gate gets chaotic when everyone arrives at 8:30 AM. Many of us noticed this during the semester.,2
+RESP091,Staff,What should the college improve most this semester?,More copies of standard engineering reference books should be available to borrow.,3
+RESP092,Student,"What is working well, and what needs attention on campus?",More copies of standard engineering reference books should be available to borrow. Hope the management looks into this soon.,3
+RESP093,Staff,What should the college improve most this semester?,Snacks are reasonably priced and the dining area is kept neat. This would make daily campus life much smoother.,4
+RESP094,Staff,"Share your feedback about campus facilities, classes, or services.",Campus Wi-Fi disconnects frequently in the lab block during online quizzes.,2
+RESP095,Student,"Share your feedback about campus facilities, classes, or services.","Professors explain core concepts clearly, but we need more hands-on lab sessions.",3
+RESP096,Student,What should the college improve most this semester?,"Hostel rooms are comfortable, but hot water supply fails on rainy mornings. Overall, this matters a lot to us.",2
+RESP097,Student,"Share your feedback about campus facilities, classes, or services.",Campus Wi-Fi disconnects frequently in the lab block during online quizzes.,1
+RESP098,Student,"What is working well, and what needs attention on campus?",Clearer communication is needed whenever holiday or event dates change. Please keep up the good effort.,3
+RESP099,Student,"What is working well, and what needs attention on campus?",Snacks are reasonably priced and the dining area is kept neat. Hope the management looks into this soon.,4
+RESP100,Student,What should the college improve most this semester?,"Hostel rooms are comfortable, but hot water supply fails on rainy mornings. Overall, this matters a lot to us.",2
+RESP101,Parent,What should the college improve most this semester?,The updated curriculum and practical mini-projects are helping students prepare for placements.,4
+RESP102,Staff,"Share your feedback about campus facilities, classes, or services.",The central library is peaceful and well-organized for exam preparation. Please keep up the good effort.,5
+RESP103,Student,What should the college improve most this semester?,Canteen seating is insufficient during peak lunch hours between 12 and 1 PM. Please keep up the good effort.,2
+RESP104,Staff,"Share your feedback about campus facilities, classes, or services.",IT support resolved my projector and login issue within ten minutes. Hope the management looks into this soon.,5
+RESP105,Student,"What is working well, and what needs attention on campus?","Canteen seating is insufficient during peak lunch hours between 12 and 1 PM. Overall, this matters a lot to us.",3
+RESP106,Student,What should the college improve most this semester?,"Professors explain core concepts clearly, but we need more hands-on lab sessions.",3
+RESP107,Student,"Share your feedback about campus facilities, classes, or services.",Canteen seating is insufficient during peak lunch hours between 12 and 1 PM.,3
+RESP108,Staff,"Share your feedback about campus facilities, classes, or services.",Classroom projectors and audio systems work smoothly in most rooms now.,4
+RESP109,Staff,What should the college improve most this semester?,Campus Wi-Fi disconnects frequently in the lab block during online quizzes.,2
+RESP110,Student,"What is working well, and what needs attention on campus?",Campus Wi-Fi disconnects frequently in the lab block during online quizzes. This would make daily campus life much smoother.,1
+RESP111,Student,"Share your feedback about campus facilities, classes, or services.",Guest lectures from industry experts were very useful this semester.,4
+RESP112,Student,"What is working well, and what needs attention on campus?",Please extend library hours until 9 PM during end-semester exams.,3
+RESP113,Parent,"What is working well, and what needs attention on campus?",Clearer communication is needed whenever holiday or event dates change. Many of us noticed this during the semester.,3
+RESP114,Parent,What should the college improve most this semester?,"College buses are usually on time, which gives parents peace of mind. Overall, this matters a lot to us.",4
+RESP115,Parent,"What is working well, and what needs attention on campus?",Regular SMS and email updates on attendance keep parents well informed. Hope the management looks into this soon.,4
+RESP116,Student,"Share your feedback about campus facilities, classes, or services.",The updated curriculum and practical mini-projects are helping students prepare for placements.,5
+RESP117,Student,"Share your feedback about campus facilities, classes, or services.","Hostel rooms are comfortable, but hot water supply fails on rainy mornings. Many of us noticed this during the semester.",2
+RESP118,Student,"What is working well, and what needs attention on campus?",Group discussion rooms in the library are great for working on team projects. Many of us noticed this during the semester.,4
+RESP119,Staff,"What is working well, and what needs attention on campus?",The updated curriculum and practical mini-projects are helping students prepare for placements. Hope the management looks into this soon.,5
+RESP120,Student,"Share your feedback about campus facilities, classes, or services.","Please add healthier breakfast options and fresh fruits in the campus cafeteria. Overall, this matters a lot to us.",4
+RESP121,Student,What should the college improve most this semester?,Group discussion rooms in the library are great for working on team projects.,4
+RESP122,Student,"Share your feedback about campus facilities, classes, or services.",Faculty members are approachable and always willing to clear doubts after class.,5
+RESP123,Staff,"What is working well, and what needs attention on campus?",IT support resolved my projector and login issue within ten minutes.,4
+RESP124,Staff,What should the college improve most this semester?,The online fee payment receipt system is smooth and saves a lot of time. This would make daily campus life much smoother.,4
+RESP125,Staff,"What is working well, and what needs attention on campus?",More copies of standard engineering reference books should be available to borrow. Please keep up the good effort.,2
+RESP126,Staff,"Share your feedback about campus facilities, classes, or services.","The canteen food is hygienic and affordable, though the lunch queue gets too long. Overall, this matters a lot to us.",4
+RESP127,Student,"Share your feedback about campus facilities, classes, or services.",Internal assignment deadlines often clash with each other in the same week. Many of us noticed this during the semester.,3
+RESP128,Student,"What is working well, and what needs attention on campus?",Hostel maintenance requests for fans and lights take too many days to fix. Hope the management looks into this soon.,2
+RESP129,Parent,"What is working well, and what needs attention on campus?",Food taste in the mess has improved a lot compared to last semester. Hope the management looks into this soon.,5
+RESP130,Parent,"What is working well, and what needs attention on campus?",Drinking water coolers near the main block need regular cleaning and maintenance. Please keep up the good effort.,1
+RESP131,Student,What should the college improve most this semester?,Some lectures move too fast and notes are uploaded very late before exams. Please keep up the good effort.,1
+RESP132,Staff,What should the college improve most this semester?,Average.,3
+RESP133,Student,What should the college improve most this semester?,Morning bus route 4 is overcrowded and needs an extra shuttle during peak hours. Hope the management looks into this soon.,2
+RESP134,Parent,"Share your feedback about campus facilities, classes, or services.",Drinking water coolers near the main block need regular cleaning and maintenance. Hope the management looks into this soon.,2
+RESP135,Student,What should the college improve most this semester?,Please extend library hours until 9 PM during end-semester exams. This would make daily campus life much smoother.,3
+RESP136,Student,What should the college improve most this semester?,Guest lectures from industry experts were very useful this semester. Please keep up the good effort.,4
+RESP137,Student,"Share your feedback about campus facilities, classes, or services.",Internal assignment deadlines often clash with each other in the same week. This would make daily campus life much smoother.,2
+RESP138,Student,What should the college improve most this semester?,"Hostel rooms are comfortable, but hot water supply fails on rainy mornings.",2
+RESP139,Student,What should the college improve most this semester?,"Hostel rooms are comfortable, but hot water supply fails on rainy mornings.",3
+RESP140,Parent,What should the college improve most this semester?,The updated curriculum and practical mini-projects are helping students prepare for placements. Please keep up the good effort.,4
+RESP141,Student,"What is working well, and what needs attention on campus?",Classroom projectors and audio systems work smoothly in most rooms now. Please keep up the good effort.,5
+RESP142,Parent,"Share your feedback about campus facilities, classes, or services.","Hostel maintenance requests for fans and lights take too many days to fix. Overall, this matters a lot to us.",1
+RESP143,Student,What should the college improve most this semester?,"Hostel water cooler on floor 2 is leaking, call 555-019-2834 for exact room details.",1
+RESP144,Student,"What is working well, and what needs attention on campus?",Canteen seating is insufficient during peak lunch hours between 12 and 1 PM. This would make daily campus life much smoother.,3
+RESP145,Staff,"What is working well, and what needs attention on campus?",More copies of standard engineering reference books should be available to borrow. Hope the management looks into this soon.,3
+RESP146,Staff,What should the college improve most this semester?,Online journal access from the library has been very helpful for final-year projects. This would make daily campus life much smoother.,5
+RESP147,Parent,What should the college improve most this semester?,Clearer communication is needed whenever holiday or event dates change.,3
+RESP148,Staff,"Share your feedback about campus facilities, classes, or services.",Campus Wi-Fi disconnects frequently in the lab block during online quizzes. This would make daily campus life much smoother.,1
+RESP149,Student,What should the college improve most this semester?,"College buses are usually on time, which gives parents peace of mind. This would make daily campus life much smoother.",5
+RESP150,Student,"Share your feedback about campus facilities, classes, or services.",High-speed internet is needed in the hostel study rooms for coding assignments. Hope the management looks into this soon.,2
