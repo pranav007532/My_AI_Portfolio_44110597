@@ -32,13 +32,30 @@ SAMPLE_CSV_PATH = os.path.join("data", "survey_responses.csv")
 # 2. Helper Functions
 # -----------------------------
 def get_groq_api_key() -> str | None:
-    """Safely read GROQ_API_KEY from Streamlit secrets or environment variables."""
+    """Safely read GROQ_API_KEY from Streamlit secrets, .env, or environment variables."""
     try:
         secret_key = st.secrets.get("GROQ_API_KEY")
         if secret_key:
             return str(secret_key).strip()
     except Exception:
         pass
+
+    try:
+        from dotenv import load_dotenv
+        load_dotenv()
+    except ImportError:
+        env_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
+        if os.path.exists(env_path):
+            with open(env_path, encoding="utf-8") as f:
+                for raw_line in f:
+                    line = raw_line.strip()
+                    if not line or line.startswith("#") or "=" not in line:
+                        continue
+                    k, v = line.split("=", 1)
+                    k = k.strip()
+                    v = v.strip().strip('"').strip("'")
+                    if k and k not in os.environ:
+                        os.environ[k] = v
 
     env_key = os.getenv("GROQ_API_KEY")
     if env_key:
@@ -57,7 +74,7 @@ def mask_identifying_details(text: str) -> tuple[str, bool]:
     )
 
     cleaned = re.sub(
-        r"\b(?:\+?\d{1,3}[-.\s]?)?(?:\(?\d{3}\)?[-.\s]?)\d{3}[-.\s]?\d{4}\b",
+        r"(?<!\w)(?:\+\d{1,3}[-.\s]?)?(?:\(\d{3}\)|\d{3})[-.\s]?\d{3}[-.\s]?\d{4}\b",
         "[PHONE REMOVED]",
         cleaned,
     )
@@ -83,8 +100,14 @@ def validate_and_prepare_data(df: pd.DataFrame) -> tuple[pd.DataFrame | None, st
         )
 
     clean_df = df.copy()
-    clean_df["response_id"] = clean_df["response_id"].astype(str).str.strip()
-    clean_df["respondent_group"] = clean_df["respondent_group"].astype(str).str.strip()
+    clean_df["response_id"] = clean_df["response_id"].fillna("").astype(str).str.strip()
+    if (clean_df["response_id"] == "").any():
+        return (
+            None,
+            "Blank values found in 'response_id'. Every survey row must have a non-empty unique response_id.",
+            0,
+        )
+    clean_df["respondent_group"] = clean_df["respondent_group"].fillna("Unknown").astype(str).str.strip()
     clean_df["question"] = clean_df["question"].fillna("").astype(str).str.strip()
     clean_df["answer"] = clean_df["answer"].fillna("").astype(str).str.strip()
     clean_df["satisfaction"] = pd.to_numeric(clean_df["satisfaction"], errors="coerce")
@@ -186,6 +209,9 @@ Sample survey answers:
                 seen_names.add(name.lower())
                 clean_themes.append({"name": name, "description": desc})
 
+    if not clean_themes:
+        raise ValueError("The AI returned no valid themes after filtering.")
+
     return clean_themes[:8]
 
 
@@ -193,9 +219,18 @@ def assign_batch_with_groq(
     client: Groq,
     batch_items: list[dict],
     allowed_themes: list[str],
+    theme_descriptions: dict[str, str] | None = None,
 ) -> dict[str, str]:
     """AI Step 2: Assign exactly one approved theme (or 'Other') to every row in a batch."""
-    themes_bullet_list = "\n".join(f"- {t}" for t in allowed_themes)
+    desc_map = dict(theme_descriptions or {})
+    desc_map.setdefault(
+        "Other",
+        "Vague, one-word, empty, or does not fit any specific theme above.",
+    )
+    themes_bullet_list = "\n".join(
+        f"- {t}: {desc_map[t]}" if desc_map.get(t) else f"- {t}"
+        for t in allowed_themes
+    )
     batch_json_text = json.dumps(batch_items, ensure_ascii=False, indent=2)
 
     system_prompt = (
@@ -207,12 +242,12 @@ def assign_batch_with_groq(
 
     user_prompt = f"""Assign each survey response below to EXACTLY ONE theme from the Approved Themes list.
 
-Approved Themes (use the EXACT spelling):
+Approved Themes with scope descriptions (return ONLY the exact theme name before the colon):
 {themes_bullet_list}
 
 Rules:
 1. Every response_id in the input MUST appear once in your JSON output.
-2. Use ONLY an exact theme name from the Approved Themes list above.
+2. Use ONLY an exact theme name from the Approved Themes list above (never include the description).
 3. If an answer mentions two topics, choose the single primary/most emphasized theme.
 4. If an answer is vague, one word (like "Good." or "Fine."), empty, or does not fit any specific theme, assign "Other".
 5. Return STRICT valid JSON in this exact format:
@@ -264,6 +299,7 @@ def assign_all_responses_in_batches(
     df: pd.DataFrame,
     approved_themes: list[str],
     batch_size: int,
+    theme_descriptions: dict[str, str] | None = None,
 ) -> tuple[pd.DataFrame, dict]:
     """Run batch assignment across the whole DataFrame and verify every single row in Python."""
     allowed_themes = approved_themes + ["Other"]
@@ -290,7 +326,9 @@ def assign_all_responses_in_batches(
             text=f"Classifying batch {batch_idx + 1} of {total_batches} (rows {start_i + 1}–{end_i})...",
         )
 
-        batch_result = assign_batch_with_groq(client, batch_items, allowed_themes)
+        batch_result = assign_batch_with_groq(
+            client, batch_items, allowed_themes, theme_descriptions=theme_descriptions
+        )
         raw_assignments.update(batch_result)
 
         if batch_idx < total_batches - 1:
@@ -531,8 +569,8 @@ st.write(
 api_key = get_groq_api_key()
 if not api_key:
     st.error(
-        "GROQ_API_KEY not found! Please add it to `.streamlit/secrets.toml` (locally) "
-        "or Streamlit Cloud App Secrets."
+        "GROQ_API_KEY not found! Please add it to `.streamlit/secrets.toml` or `.env` locally, "
+        "or to Streamlit Community Cloud App Secrets."
     )
     st.stop()
 
@@ -604,6 +642,7 @@ if st.session_state.get("dataset_signature") != dataset_signature:
     st.session_state["verification_stats"] = None
     st.session_state["theme_report_data"] = None
     st.session_state["theme_report_md"] = ""
+    st.session_state["themes_version"] = st.session_state.get("themes_version", 0) + 1
 
 st.success(f"Loaded **{len(df)}** survey responses from `{data_source_name}`.")
 
@@ -667,12 +706,16 @@ if max_sample == 0:
     st.warning("No non-empty text answers were found in the CSV to analyze.")
     st.stop()
 
-sample_size = st.slider(
-    "Sample size to send to AI for theme discovery (never sends the whole CSV):",
-    min_value=min(10, max_sample),
-    max_value=max_sample,
-    value=min(35, max_sample),
-)
+if max_sample <= 10:
+    sample_size = max_sample
+    st.caption(f"Using all {sample_size} non-empty answers as the discovery sample.")
+else:
+    sample_size = st.slider(
+        "Sample size to send to AI for theme discovery (never sends the whole CSV):",
+        min_value=10,
+        max_value=max_sample,
+        value=min(35, max_sample),
+    )
 
 if st.button("🔍 Discover Themes with AI", type="primary"):
     with st.spinner("Asking Groq AI to read the sample and propose 5–8 themes..."):
@@ -682,11 +725,18 @@ if st.button("🔍 Discover Themes with AI", type="primary"):
             ).tolist()
             themes_found = discover_themes_with_groq(client, sampled_list)
             st.session_state["discovered_themes"] = themes_found
+            st.session_state["themes_version"] = st.session_state.get("themes_version", 0) + 1
             st.session_state["tagged_df"] = None
             st.session_state["verification_stats"] = None
             st.session_state["theme_report_data"] = None
             st.session_state["theme_report_md"] = ""
-            st.success(f"Discovered **{len(themes_found)}** themes from {sample_size} sample answers!")
+            if len(themes_found) < 5:
+                st.warning(
+                    f"AI returned {len(themes_found)} themes (fewer than 5). "
+                    "You can add more lines below before running Step 4."
+                )
+            else:
+                st.success(f"Discovered **{len(themes_found)}** themes from {sample_size} sample answers!")
         except Exception as e:
             st.error(f"Could not discover themes from Groq API. Details: {e}")
 
@@ -702,6 +752,7 @@ if st.session_state.get("discovered_themes"):
         "Approved Theme List (one theme per line — you can edit, rename, or remove lines before Step 4; 'Other' is added automatically):",
         value=default_theme_text,
         height=180,
+        key=f"themes_editor_{st.session_state.get('themes_version', 0)}",
     )
 
     approved_themes = [
@@ -736,11 +787,16 @@ if st.session_state.get("approved_themes"):
 
     if st.button("🏷️ Assign Themes to All Answers", type="primary"):
         try:
+            theme_descriptions = {
+                t["name"]: t.get("description", "")
+                for t in st.session_state.get("discovered_themes", [])
+            }
             tagged_df, stats = assign_all_responses_in_batches(
                 client=client,
                 df=df,
                 approved_themes=st.session_state["approved_themes"],
                 batch_size=batch_size,
+                theme_descriptions=theme_descriptions,
             )
             st.session_state["tagged_df"] = tagged_df
             st.session_state["verification_stats"] = stats
@@ -810,13 +866,46 @@ if st.session_state.get("tagged_df") is not None:
     with st.expander("View Exact Theme × Group Count Table"):
         st.dataframe(theme_by_group)
 
-    st.write("**Theme-Tagged Responses Table:**")
-    st.dataframe(tagged_df)
+    st.write("**Theme-Tagged Responses Table (Pandas Filters):**")
+    f_col1, f_col2, f_col3 = st.columns(3)
+    with f_col1:
+        theme_options = sorted(tagged_df["assigned_theme"].unique().tolist())
+        selected_themes = st.multiselect(
+            "Filter by Theme:",
+            options=theme_options,
+            default=theme_options,
+        )
+    with f_col2:
+        group_options = sorted(tagged_df["respondent_group"].unique().tolist())
+        selected_groups = st.multiselect(
+            "Filter by Respondent Group:",
+            options=group_options,
+            default=group_options,
+        )
+    with f_col3:
+        keyword_query = st.text_input(
+            "Search answer text:",
+            placeholder="e.g. Wi-Fi, canteen, Good.",
+        )
 
-    # Download button for the Theme-Tagged CSV
+    filtered_df = tagged_df[
+        tagged_df["assigned_theme"].isin(selected_themes)
+        & tagged_df["respondent_group"].isin(selected_groups)
+    ]
+    if keyword_query.strip():
+        filtered_df = filtered_df[
+            filtered_df["answer"].str.contains(
+                keyword_query.strip(), case=False, na=False, regex=False
+            )
+        ]
+
+    st.caption(f"Showing **{len(filtered_df)}** of **{len(tagged_df)}** responses (filtered with Pandas).")
+    st.dataframe(filtered_df)
+
+    # Download button for the full Theme-Tagged CSV
     csv_bytes = tagged_df.to_csv(index=False).encode("utf-8")
     st.download_button(
-        label="⬇️ Download Theme-Tagged CSV",
+        label="⬇️ Download Full Theme-Tagged CSV",
         data=csv_bytes,
         file_name="theme_tagged_responses.csv",
         mime="text/csv",

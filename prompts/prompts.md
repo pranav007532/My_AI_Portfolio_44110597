@@ -37,15 +37,15 @@
 ### System Prompt
 > You are a strict survey response classifier. Assign every single response_id to EXACTLY ONE theme from the approved list. Never invent new theme names and never skip any response_id. Return ONLY valid JSON with no extra text.
 
-### User Prompt
+### User Prompt (v2)
 > Assign each survey response below to EXACTLY ONE theme from the Approved Themes list.
 >
-> Approved Themes (use the EXACT spelling):
+> Approved Themes with scope descriptions (return ONLY the exact theme name before the colon):
 > {themes_bullet_list}
 >
 > Rules:
 > 1. Every response_id in the input MUST appear once in your JSON output.
-> 2. Use ONLY an exact theme name from the Approved Themes list above.
+> 2. Use ONLY an exact theme name from the Approved Themes list above (never include the description).
 > 3. If an answer mentions two topics, choose the single primary/most emphasized theme.
 > 4. If an answer is vague, one word (like "Good." or "Fine."), empty, or does not fit any specific theme, assign "Other".
 > 5. Return STRICT valid JSON in this exact format:
@@ -96,3 +96,10 @@
 >
 > Theme summaries and candidate quotes:
 > {payload_text}
+
+---
+
+## Prompt Change Log (v1 → v2)
+- **Target Prompt:** Prompt 2 (`assign_batch_with_groq`)
+- **Single Change Made:** Included each approved theme's 1-sentence scope description (from Step 1) and an explicit scope description for `"Other"` inside the `Approved Themes` bullet list (`- Theme Name: description`), instructing the classifier to return only the exact theme name before the colon.
+- **Why:** In v1 baseline testing, Prompt 2 only passed bare theme names without scope definitions, causing boundary inconsistencies (e.g., exam-date communication going to `Teaching & Academics` instead of `Administration & Services`, and classroom projector feedback splitting across `Teaching & Academics` and `IT & Connectivity`).
